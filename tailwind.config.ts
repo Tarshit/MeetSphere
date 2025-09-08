@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config = {
-  darkMode: 'class',
+  darkMode: ['class'],
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -19,23 +19,29 @@ const config = {
     },
     extend: {
       colors: {
-        /* Link Tailwind to your CSS variables */
-        "dark-1": "var(--color-dark-1)",
-        "dark-2": "var(--color-dark-2)",
-        "dark-3": "var(--color-dark-3)",
-        "dark-4": "var(--color-dark-4)",
-
-        "blue-1": "var(--color-blue-1)",
-        "orange-1": "var(--color-orange-1)",
-        "purple-1": "var(--color-purple-1)",
-        "yellow-1": "var(--color-yellow-1)",
-
-        "sky-1": "var(--color-sky-1)",
-        "sky-2": "var(--color-sky-2)",
-        "sky-3": "var(--color-sky-3)",
-
-        background: "var(--color-background)",
-        foreground: "var(--color-foreground)",
+        dark: {
+          1: '#1C1F2E',
+          2: '#161925',
+          3: '#252A41',
+          4: '#1E2757',
+        },
+        blue: {
+          1: '#0E78F9',
+        },
+        sky: {
+          1: '#C9DDFF',
+          2: '#ECF0FF',
+          3: '#F5FCFF',
+        },
+        orange: {
+          1: '#FF742E',
+        },
+        purple: {
+          1: '#830EF9',
+        },
+        yellow: {
+          1: '#F9A90E',
+        },
       },
       keyframes: {
         'accordion-down': {

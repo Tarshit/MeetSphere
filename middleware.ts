@@ -1,21 +1,18 @@
-// middleware.ts
-import { clerkMiddleware } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+
+const protectedRoute = createRouteMatcher([
+  '/',
+  '/upcoming',
+  '/meeting(.*)',
+  '/previous',
+  '/recordings',
+  '/personal-room',
+]);
 
 export default clerkMiddleware((auth, req) => {
-  console.log("MIDDLEWARE HIT:", req.url);
-
-  try {
-    auth.protect();
-  } catch (err: any) {
-    if (err && err.digest === "NEXT_REDIRECT") {
-      // 👇 Manually redirect unauthenticated users
-      return NextResponse.redirect(new URL("/sign-in", req.url));
-    }
-    throw err; // rethrow if it's a different error
-  }
+  if (protectedRoute(req)) auth().protect();
 });
 
 export const config = {
-  matcher: ["/((?!_next|.*\\..*).*)"], // protect all non-static routes
+  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 };
