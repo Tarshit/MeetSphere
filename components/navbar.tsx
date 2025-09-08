@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import react from 'react';
 import MobileNav from './MobileNav';
 
 const Navbar = () => {
